@@ -5,7 +5,6 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://pepuniverse.com"),
   title: "PepUniverse | Music, Games, and Future Media",
   description: "The gateway to PepMusic, PepGames, and the future PepMedia—an independent creative network built by Pep.",
-  alternates: { canonical: "/" },
   openGraph: {
     title: "PepUniverse",
     description: "Three paths. One growing universe for independent music, original games, and a future media vision.",

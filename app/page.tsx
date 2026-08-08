@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import { UniverseFooter } from "@/components/UniverseFooter";
 import { UniverseHeader } from "@/components/UniverseHeader";
 import { orderedDivisions } from "@/data/divisions";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (
