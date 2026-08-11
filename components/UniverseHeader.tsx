@@ -1,14 +1,15 @@
 import Link from "next/link";
+import { UniverseMark } from "@/components/UniverseMark";
 
 export function UniverseHeader() {
   return (
     <header className="universe-header">
       <Link className="universe-brand" href="/" aria-label="PepUniverse home">
-        <span className="brand-orbit" aria-hidden="true"><span /></span>
+        <UniverseMark />
         <span>PEPUNIVERSE</span>
       </Link>
       <nav aria-label="Site navigation">
-        <a href="#worlds">Explore</a><a href="#vision">Vision</a>
+        <a href="#worlds">Explore</a><a href="#vision">Mission</a>
       </nav>
     </header>
   );

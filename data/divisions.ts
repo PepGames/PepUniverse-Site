@@ -5,38 +5,14 @@ export type Division = {
   name: string;
   status: DivisionStatus;
   destination?: string;
-  description: string;
   eyebrow: string;
   order: number;
 };
 
 export const divisions: Division[] = [
-  {
-    id: "music",
-    name: "PepMusic",
-    status: "active",
-    destination: "https://music.pepuniverse.com",
-    eyebrow: "INDEPENDENT MUSIC",
-    description: "The official home of Pep's music: new releases, the archive, lyrics, and the stories behind each project.",
-    order: 1,
-  },
-  {
-    id: "games",
-    name: "PepGames",
-    status: "active",
-    destination: "https://games.pepuniverse.com",
-    eyebrow: "ORIGINAL GAMES",
-    description: "Games, development projects, and the future home of original PepGames worlds.",
-    order: 2,
-  },
-  {
-    id: "media",
-    name: "PepMedia",
-    status: "future",
-    eyebrow: "FUTURE MEDIA",
-    description: "A long-term vision for independent reporting and a wider range of voices. Not yet an operating publication.",
-    order: 3,
-  },
+  { id: "music", name: "PepMusic", status: "active", destination: "https://music.pepuniverse.com", eyebrow: "INDEPENDENT MUSIC", order: 1 },
+  { id: "games", name: "PepGames", status: "active", destination: "https://games.pepuniverse.com", eyebrow: "ORIGINAL GAMES", order: 2 },
+  { id: "media", name: "PepMedia", status: "future", eyebrow: "INDEPENDENT MEDIA", order: 3 },
 ];
 
 function validateDivisions(items: Division[]) {

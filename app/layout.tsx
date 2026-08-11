@@ -1,24 +1,21 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+const description = "Three Paths. One growing universe for independent music, games, and media.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://pepuniverse.com"),
-  title: "PepUniverse | Music, Games, and Future Media",
-  description: "The gateway to PepMusic, PepGames, and the future PepMedia—an independent creative network built by Pep.",
+  title: "PepUniverse | Independent Music, Games, and Media",
+  description,
   openGraph: {
-    title: "PepUniverse",
-    description: "Three paths. One growing universe for independent music, original games, and a future media vision.",
+    title: "PepUniverse | Independent Music, Games, and Media",
+    description,
     type: "website",
     siteName: "PepUniverse",
     url: "/",
-    images: [{ url: "/og.png", width: 1536, height: 1024, alt: "PepUniverse — Music, Games, Media" }],
+    images: [{ url: "/og.png", width: 1536, height: 1024, alt: "PepUniverse — independent music, games, and media" }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "PepUniverse",
-    description: "Three paths. One growing universe.",
-    images: ["/og.png"],
-  },
+  twitter: { card: "summary_large_image", title: "PepUniverse | Independent Music, Games, and Media", description, images: ["/og.png"] },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#080a12" };

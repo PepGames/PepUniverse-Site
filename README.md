@@ -1,6 +1,6 @@
 # PepUniverse Site
 
-The static gateway connecting PepMusic, PepGames, and the future PepMedia vision.
+The static gateway connecting independent music, games, and media through PepMusic, PepGames, and the still-forming PepMedia vision.
 
 ## Local development
 
