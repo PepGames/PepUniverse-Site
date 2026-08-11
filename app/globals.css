@@ -25,9 +25,9 @@ a:focus-visible { outline: 3px solid var(--music); outline-offset: 4px; }
 .universe-mark-orbit { border: 1px solid rgba(114,231,255,.42); border-radius: 50%; inset: 4px 2px; position: absolute; transform: rotate(-18deg); }
 .universe-mark-orbit-b { inset: 8px 0; transform: rotate(35deg); }
 .universe-mark-planet { border: 1px solid var(--space); border-radius: 50%; height: 7px; position: absolute; width: 7px; }
-.mark-music { background: var(--music); right: 3px; top: 5px; }
-.mark-games { background: var(--games); bottom: 2px; left: 7px; }
-.mark-media { background: var(--media); bottom: 4px; right: 6px; }
+.mark-music { background: var(--music); left: 33px; top: 4.4px; }
+.mark-games { background: var(--games); left: 9.2px; top: 28.5px; }
+.mark-media { background: var(--media); left: 27px; top: 29px; }
 
 nav { align-items: center; display: flex; font-size: .69rem; font-weight: 800; gap: clamp(20px, 3vw, 44px); letter-spacing: .12em; text-transform: uppercase; }
 nav a, nav span { opacity: .68; }
