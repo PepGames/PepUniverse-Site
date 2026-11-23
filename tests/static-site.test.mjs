@@ -16,44 +16,53 @@ test("active worlds are secure new-tab links and PepMedia remains inert", async 
   assert.match(page, /href="https:\/\/music\.pepuniverse\.com"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/);
   assert.match(page, /href="https:\/\/games\.pepuniverse\.com"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/);
   assert.match(page, /PepMedia · Still forming/);
-  assert.match(page, /PepMedia, Independent media, still forming/i);
   assert.doesNotMatch(page, /href="[^"]*media\.pepuniverse\.com/);
 });
 
-test("renders a deterministic organic star field and no central letter", async () => {
+test("ships the local star field and illustrated core", async () => {
   const page = await readFile(new URL("index.html", output), "utf8");
-  const source = await readFile(new URL("../components/StarField.tsx", import.meta.url), "utf8");
-  const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
-  assert.equal((page.match(/class="star"/g) ?? []).length, 96);
-  assert.match(source, /seededRandom\(20260811\)/);
-  assert.doesNotMatch(source, /Math\.random/);
-  assert.doesNotMatch(css, /background-size:\s*(79|131|191)px/);
-  assert.doesNotMatch(page, /class="system-core"/);
+  assert.match(page, /src="\/atlas\/sky\.svg"/);
+  await access(new URL("atlas/sky.svg", output));
+  const core = await readFile(new URL("atlas/core-atlas.svg", output), "utf8");
+  assert.match(core, /<svg\b/);
+  assert.doesNotMatch(core, /<text\b/);
 });
 
 test("uses the new mission, independent positioning, and purple Games identity", async () => {
   const page = await readFile(new URL("index.html", output), "utf8");
   const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
   assert.match(page, /Three Paths\. One growing universe for independent music, games, and media\./);
-  assert.match(page, /THE MISSION/);
+  assert.match(page, />Our mission<\//);
   assert.match(page, /Uplifting independent voices,/);
   assert.match(page, /from one to many\./);
-  assert.match(page, /INDEPENDENT MEDIA/);
-  assert.match(css, /--games:\s*#a978ff/);
+  assert.match(page, />Independent music, games, and media\.<\//);
+  assert.match(css, /--games:\s*#c291ff/);
   assert.doesNotMatch(css, /#7bc8ff/i);
   assert.doesNotMatch(page, /FUTURE MEDIA|Start personal|Each world begins|designed to grow from there/);
   assert.doesNotMatch(page, /PepMedia (LLC|Inc\.)/);
 });
 
-test("ships reusable orbital marks and accessible planet tooltips", async () => {
+test("renders named worlds on their own orbits with working map and mission anchors", async () => {
   const page = await readFile(new URL("index.html", output), "utf8");
-  const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
+  const map = page.match(/<nav\b[^>]*id="worlds-map"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  assert.ok(map, "Expected a navigable world map in the static export");
   assert.ok((page.match(/class="universe-mark"/g) ?? []).length >= 2);
-  assert.match(page, /PepMusic.*Independent music.*Visit world/s);
-  assert.match(page, /PepGames.*Original games.*Visit world/s);
-  assert.match(page, /PepMedia.*Independent media.*Still forming/s);
-  assert.match(css, /\.world-planet\s*\{[^}]*height:\s*48px[^}]*width:\s*48px/s);
-  assert.match(css, /\.world-planet:hover \.planet-tooltip, \.world-planet:focus-visible \.planet-tooltip/);
+  for (const [world, name] of [["music", "PepMusic"], ["games", "PepGames"], ["media", "PepMedia"]]) {
+    const orbit = map.match(new RegExp(`<div[^>]*data-world="${world}"[^>]*>([\\s\\S]*?)</div>`))?.[1];
+    assert.ok(orbit, `Missing ${world} orbit`);
+    assert.match(orbit, /class="atlas-orbit-line"/);
+    assert.match(orbit, /class="atlas-planet"/);
+    assert.ok(orbit.includes(`<b>${name}</b>`));
+    if (world === "media") {
+      assert.doesNotMatch(orbit, /<a\b/);
+      assert.match(orbit, />Still forming</);
+    } else {
+      assert.ok(orbit.includes(`href="https://${world}.pepuniverse.com"`));
+    }
+  }
+  for (const anchor of ["worlds-map", "mission", "worlds", "vision"]) {
+    assert.ok(page.includes(`id="${anchor}"`), `Missing anchor ${anchor}`);
+  }
 });
 
 test("publishes updated metadata and page-specific canonicals", async () => {

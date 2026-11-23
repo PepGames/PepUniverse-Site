@@ -1,0 +1,144 @@
+.atlas-map {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 655px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+.atlas-map::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  background: radial-gradient(closest-side, #3fbbbb32, #2c97881a 55%, transparent);
+  pointer-events: none;
+}
+
+.atlas-core {
+  position: absolute;
+  z-index: 1;
+  inset: 32.5%;
+  background: url("/atlas/core-atlas.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 14px #70e6dd64) drop-shadow(0 0 40px #6be5e142);
+  pointer-events: none;
+}
+
+.atlas-orbit {
+  position: absolute;
+  transform: rotate(var(--tilt));
+  pointer-events: none;
+}
+
+.atlas-orbit[data-world="music"] {
+  inset: 18% 5%;
+  --tilt: -22deg;
+  --phase: 0deg;
+  --hue: var(--music);
+}
+
+.atlas-orbit[data-world="games"] {
+  inset: 9% 14%;
+  --tilt: 42deg;
+  --phase: 90deg;
+  --hue: var(--games);
+}
+
+.atlas-orbit[data-world="media"] {
+  inset: 3% 26%;
+  --tilt: -53deg;
+  --phase: 105deg;
+  --hue: var(--media);
+}
+
+/* The stroke center and the planet center share the ring's two radii. */
+.atlas-orbit-line {
+  position: absolute;
+  inset: -.5px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.atlas-node {
+  position: absolute;
+  width: 0;
+  height: 0;
+  left: calc(50% + 50% * cos(var(--phase)));
+  top: calc(50% + 50% * sin(var(--phase)));
+  transform: rotate(calc(-1 * var(--tilt)));
+}
+
+.atlas-destination {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  top: -24px;
+  left: -24px;
+  border-radius: 50%;
+  color: var(--paper);
+  pointer-events: auto;
+}
+
+.atlas-planet {
+  display: block;
+  width: var(--planet-size, clamp(15px, 1.65vw, 26px));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--hue) 58%, white);
+  background: radial-gradient(circle at 27% 24%, white, var(--hue) 29%, color-mix(in srgb, var(--hue) 62%, #112d36) 64%, #101f2f 91%);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--hue) 42%, transparent);
+}
+
+.atlas-world-label {
+  position: absolute;
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  width: max-content;
+  padding: 2px 4px;
+  color: #f9faf1;
+  text-shadow: 0 1px 3px #091820, 0 0 9px #07171e;
+}
+
+.atlas-world-label b {
+  font: 400 clamp(1.07rem, 1.6vw, 1.45rem)/1.15 var(--serif);
+}
+
+.atlas-world-arrow { color: var(--hue); font: 400 .87rem/1 var(--sans); }
+.atlas-world-label small { color: #dfb9ad; font: 400 .75rem/1.5 var(--sans); }
+
+.atlas-orbit[data-world="music"] .atlas-world-label { right: 16px; bottom: calc(100% - 4px); }
+.atlas-orbit[data-world="games"] .atlas-world-label { left: 10px; top: calc(100% - 4px); }
+.atlas-orbit[data-world="media"] .atlas-planet { --planet-size: clamp(12px, 1.35vw, 21px); }
+.atlas-orbit[data-world="media"] .atlas-world-label {
+  right: 6px;
+  top: calc(100% - 6px);
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.atlas-orbit:has(a:is(:hover, :focus-visible)) { z-index: 2; }
+.atlas-orbit:has(a:is(:hover, :focus-visible)) .atlas-orbit-line { border-color: var(--hue); }
+.atlas-destination:is(a:hover, a:focus-visible) b { text-decoration: underline; text-underline-offset: 4px; }
+.atlas-destination:is(a:hover, a:focus-visible) .atlas-planet { outline: 1px solid var(--hue); outline-offset: 5px; }
+
+@media (max-width: 760px) {
+  .atlas-map { width: min(100%, 430px); }
+  .atlas-orbit-line { border-color: #a9ebe586; }
+  .atlas-world-label b { font-size: 1.1rem; }
+  .atlas-world-arrow { font-size: .78rem; }
+}
+
+@media (max-width: 360px) {
+  .atlas-world-label b { font-size: 1rem; }
+}
+
+@media (forced-colors: active) {
+  .atlas-orbit-line { border-color: GrayText; }
+  .atlas-planet { border-color: CanvasText; background: Canvas; }
+  a.atlas-destination .atlas-planet { border-color: LinkText; }
+  a.atlas-destination .atlas-world-label { color: LinkText; }
+}
