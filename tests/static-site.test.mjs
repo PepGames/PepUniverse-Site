@@ -11,6 +11,17 @@ test("exports the gateway, legal pages, and not-found page", async () => {
   await access(new URL("404.html", output));
 });
 
+test("the gateway links to its own privacy notice without other sites’ data practices", async () => {
+  const home = await readFile(new URL("index.html", output), "utf8");
+  assert.match(home, /href="\/privacy\/?">Privacy<\/a>/);
+  const page = await readFile(new URL("privacy/index.html", output), "utf8");
+  const article = page.match(/<article>([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(article);
+  assert.match(article, /IP address/);
+  assert.match(article, /pepuniverse\.com/);
+  assert.doesNotMatch(article, /business email|future features|play counts|session cookie/i);
+});
+
 test("active worlds are secure new-tab links and PepMedia remains inert", async () => {
   const page = await readFile(new URL("index.html", output), "utf8");
   assert.match(page, /href="https:\/\/music\.pepuniverse\.com"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/);
